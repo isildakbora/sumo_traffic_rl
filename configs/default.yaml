@@ -1,0 +1,86 @@
+# Modified: 2026-02-26 02:29:13 +0300
+# ============================================================
+# Traffic-RL: Default Experiment Configuration
+# ============================================================
+# Adjust net_file and route_file to point to your SUMO scenario.
+# See README.md for how to obtain or create scenario files.
+#
+# Tip: Add a 'network:' section to auto-generate networks and routes.
+# See configs/default_grid.yaml for an example.
+
+experiment:
+  name: "ppo_traffic"
+  output_dir: "outputs"
+  seed: 42
+  # "auto" uses CUDA if available, otherwise CPU
+  device: "auto"
+
+sumo:
+  # Path to SUMO network file (.net.xml)
+  net_file: "nets/2way-single-intersection/single-intersection.net.xml"
+  # Path to SUMO route file (.rou.xml)
+  route_file: "nets/2way-single-intersection/single-intersection-vhvh.rou.xml"
+  # Launch SUMO with GUI (set true for visual debugging, false for training)
+  use_gui: false
+  # Simulation duration in seconds
+  num_seconds: 5000
+  # Duration of yellow phase in seconds
+  yellow_time: 2
+  # Minimum green phase duration
+  min_green: 5
+  # Maximum green phase duration
+  max_green: 50
+
+env:
+  # "single" or "multi"
+  #   single: one PPO controller
+  #   multi + multi_policy=shared: one PPO policy controls all TLS
+  #   multi + multi_policy=independent: one PPO per intersection
+  mode: "single"
+  multi_policy: "independent"
+  # Reward function: "diff-waiting-time", "queue", "pressure", "mixed"
+  reward_type: "diff-waiting-time"
+  # Used when reward_type = "mixed"
+  reward_weights:
+    waiting_time: 1.0
+    throughput: 1.0
+    emissions: 1.0
+  reward_scales:
+    waiting_time: 1.0
+    throughput: 1.0
+    emissions: 1000.0
+  # Additional SUMO-RL env kwargs (passed directly)
+  extra_kwargs: {}
+
+ppo:
+  learning_rate: 0.0003
+  n_steps: 2048
+  batch_size: 64
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  n_epochs: 10
+
+training:
+  total_timesteps: 200000
+  # Number of parallel environments (1 = single env, >1 = DummyVecEnv)
+  num_envs: 1
+  # Evaluate every N timesteps
+  eval_freq: 10000
+  # Number of episodes per evaluation
+  n_eval_episodes: 5
+  # Save checkpoint every N timesteps
+  save_freq: 20000
+  # Live 3-way comparison dashboard during training
+  live_compare: false
+  live_compare_freq: null          # null -> use eval_freq
+  live_compare_n_episodes: null    # null -> use n_eval_episodes
+  live_compare_steps_per_phase: 10
+
+logging:
+  tensorboard: true
+  csv: true
+  verbose: 1

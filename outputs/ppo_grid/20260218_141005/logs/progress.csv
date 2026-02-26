@@ -1,0 +1,4 @@
+eval/mean_reward,time/total_timesteps,eval/mean_ep_length,time/time_elapsed,rollout/ep_len_mean,time/fps,time/iterations,rollout/ep_rew_mean
+-1660.5859970748425,1000,1000.0,,,,,
+-1660.577999965474,2000,1000.0,,,,,
+,2048,,1520,1000.0,1,1,-1663.615

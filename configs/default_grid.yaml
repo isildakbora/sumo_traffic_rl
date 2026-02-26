@@ -1,0 +1,90 @@
+# Modified: 2026-02-26 02:29:13 +0300
+# ============================================================
+# Traffic-RL: Unified Config with Auto-Generated Grid Network
+# ============================================================
+# This config includes a 'network' section that automatically
+# generates a SUMO grid network and routes before training.
+# No need to set sumo.net_file or sumo.route_file manually.
+#
+# To regenerate the network, delete the files in nets/generated/
+# and re-run training.
+#
+# Traffic demand guide (vehicles ≈ end_time / period):
+#   2x2 grid: period 5-8   (~450-720 veh)  — small network, low capacity
+#   3x3 grid: period 3-5   (~720-1200 veh) — medium
+#   5x5 grid: period 1.5-3 (~1200-2400 veh) — large, use multi-agent mode
+
+experiment:
+  name: "ppo_grid"
+  output_dir: "outputs"
+  seed: 42
+  device: "auto"
+
+sumo:
+  # net_file and route_file are auto-filled from the 'network' section below.
+  # You can still override them here to use a custom scenario instead.
+  use_gui: false
+  num_seconds: 3600            # match route end_time for clean simulation
+  yellow_time: 2
+  min_green: 5
+  max_green: 50
+
+network:
+  topology: "grid"
+  output_dir: "nets/generated"
+  name: "grid_3x3"
+  grid:
+    x_number: 3
+    y_number: 3
+    x_length: 200.0
+    y_length: 200.0
+    lanes: 2
+    attach_length: 200.0
+  routes:
+    end_time: 3600
+    period: 3.0                # ~1200 vehicles total — moderate-heavy load for 2x2
+    seed: 42
+    fringe_factor: 5.0
+    validate: true
+
+env:
+  mode: "single"               # set "multi" for multi-intersection RL control
+  multi_policy: "shared"       # "shared" or "independent" when mode="multi"
+  reward_type: "mixed"         # weighted: waiting-time + throughput + emissions
+  reward_weights:
+    waiting_time: 1.0
+    throughput: 1.0
+    emissions: 1.0
+  reward_scales:
+    waiting_time: 1.0
+    throughput: 1.0
+    emissions: 1000.0
+  extra_kwargs: {}
+
+ppo:
+  learning_rate: 0.0003
+  n_steps: 2048
+  batch_size: 128
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  n_epochs: 10
+
+training:
+  total_timesteps: 100000
+  num_envs: 1
+  eval_freq: 5000
+  n_eval_episodes: 5
+  save_freq: 10000
+  live_compare: true
+  live_compare_freq: 10
+  live_compare_n_episodes: 1
+  live_compare_steps_per_phase: 10
+
+logging:
+  tensorboard: true
+  csv: true
+  verbose: 1

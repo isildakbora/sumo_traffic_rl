@@ -1,0 +1,25 @@
+# ============================================================
+# Network Generation: Spider (Radial) Example
+# ============================================================
+# Usage: python scripts/generate_network.py --config configs/netgen_spider.yaml
+
+netgen:
+  topology: "spider"
+  output_dir: "nets/generated"
+  name: "spider_4arm"
+  image_dpi: 150
+  image_format: "png"
+
+  spider:
+    arm_number: 4
+    circle_number: 3
+    space_radius: 100.0
+    lanes: 1
+    omit_center: false
+
+  routes:
+    end_time: 3600
+    period: 1.5
+    seed: 42
+    fringe_factor: 5.0
+    validate: true

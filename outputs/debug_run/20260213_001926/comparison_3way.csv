@@ -1,0 +1,5 @@
+metric,fixed_time,max_pressure,ppo
+mean_total_reward,-24.57,-4.38,-311.48
+mean_avg_waiting_time,2149.71,172.49,11850.88
+mean_avg_queue_length,39.10,7.17,62.67
+mean_episode_length,100.00,100.00,100.00

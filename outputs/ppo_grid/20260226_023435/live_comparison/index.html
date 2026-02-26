@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="refresh" content="10" />
+  <title>Traffic RL Live Comparison</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; margin: 20px; color: #111; }
+    h1 { margin-bottom: 8px; }
+    .meta { margin-bottom: 16px; color: #444; }
+    img { width: 100%; max-width: 1200px; border: 1px solid #ddd; }
+    code { background: #f5f5f5; padding: 2px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Traffic RL Live Comparison</h1>
+  <div class="meta">
+    Auto refresh every 10s. If chart does not update, hard refresh browser.
+  </div>
+  <div>
+    <img id="chart" src="comparison_live.png" alt="Live comparison chart" />
+  </div>
+  <script>
+    const img = document.getElementById("chart");
+    img.src = "comparison_live.png?t=" + Date.now();
+  </script>
+</body>
+</html>

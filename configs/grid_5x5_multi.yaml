@@ -1,0 +1,79 @@
+# Modified: 2026-02-25 02:03:04 +0300
+# ============================================================
+# Traffic-RL: 5x5 Multi-Agent Grid — Independent PPO per TLS
+# ============================================================
+# 25 signalized intersections, each controlled by an independent
+# PPO controller (one model per intersection).
+#
+# This is the recommended mode for larger grids where one controller
+# per junction is desired.
+#
+# Traffic demand guide (vehicles ≈ end_time / period):
+#   2x2: period 5-8   (~450-720 veh)
+#   3x3: period 3-5   (~720-1200 veh)
+#   5x5: period 1.5-3 (~1200-2400 veh)
+#
+# To regenerate the network, delete nets/generated/grid_5x5.*
+# and re-run training.
+
+experiment:
+  name: "ppo_grid_5x5_multi"
+  output_dir: "outputs"
+  seed: 42
+  device: "auto"
+
+sumo:
+  # Auto-filled by the 'network' section below.
+  use_gui: false
+  num_seconds: 7200          # 2-hour simulation
+  yellow_time: 2
+  min_green: 5
+  max_green: 50
+
+network:
+  topology: "grid"
+  output_dir: "nets/generated"
+  name: "grid_5x5"
+  grid:
+    x_number: 5              # 5 intersections across
+    y_number: 5              # 5 intersections down  → 25 TLS total
+    x_length: 200.0          # 200m between intersections
+    y_length: 200.0
+    lanes: 2                 # 2 lanes per direction (realistic)
+    attach_length: 300.0     # longer fringe roads for queuing space
+  routes:
+    end_time: 7200           # match simulation duration
+    period: 2.0              # 1 vehicle every 2s → ~3,600 vehicles total
+    seed: 42
+    fringe_factor: 10.0      # strong edge bias → realistic through-traffic
+    validate: true
+
+env:
+  mode: "multi"
+  multi_policy: "independent" # "independent"=one PPO per TLS, "shared"=one PPO for all TLS
+  reward_type: "diff-waiting-time"
+  extra_kwargs: {}
+
+ppo:
+  learning_rate: 0.0003
+  n_steps: 2048
+  batch_size: 64
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  n_epochs: 10
+
+training:
+  total_timesteps: 1000000   # 1M steps — each agent contributes steps
+  num_envs: 1
+  eval_freq: 50000           # evaluate every 50K steps
+  n_eval_episodes: 3
+  save_freq: 100000          # checkpoint every 100K steps
+
+logging:
+  tensorboard: true
+  csv: true
+  verbose: 1

@@ -1,0 +1,12 @@
+metric,fixed_time,max_pressure,ppo
+Total Reward,-58.4,-4.3,-1.9
+Avg Speed (m/s),2.54,6.73,7.42
+Throughput (veh/ep),547,545,642
+Avg Waiting Time (s),2781.3,351.6,101.2
+Avg Time Loss (s),65.00,21.42,12.10
+Avg Queue Length,44.9,10.4,7.5
+Peak Queue,19,6,8
+Congestion Index,0.736,0.335,0.271
+Total CO2 (g),110415,68082,62829
+Total Fuel (ml),35795559,22071412,20368237
+Episode Length (steps),1000,1000,1000

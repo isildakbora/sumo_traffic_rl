@@ -1,0 +1,4 @@
+time/total_timesteps,eval/mean_ep_length,eval/mean_reward,time/time_elapsed,time/fps,time/iterations
+4000,720.0,-0.016000016406178475,,,
+8000,720.0,-0.01200002022087574,,,
+8192,,,90,90,1

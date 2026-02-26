@@ -1,0 +1,32 @@
+{
+  "fixed_time": {
+    "num_episodes": 1,
+    "mean_total_reward": -24.57,
+    "std_total_reward": 0.0,
+    "mean_avg_waiting_time": 2149.71,
+    "std_avg_waiting_time": 0.0,
+    "mean_avg_queue_length": 39.1,
+    "std_avg_queue_length": 0.0,
+    "mean_episode_length": 100.0
+  },
+  "max_pressure": {
+    "num_episodes": 1,
+    "mean_total_reward": -4.38,
+    "std_total_reward": 0.0,
+    "mean_avg_waiting_time": 172.49,
+    "std_avg_waiting_time": 0.0,
+    "mean_avg_queue_length": 7.17,
+    "std_avg_queue_length": 0.0,
+    "mean_episode_length": 100.0
+  },
+  "ppo": {
+    "num_episodes": 1,
+    "mean_total_reward": -311.48,
+    "std_total_reward": 0.0,
+    "mean_avg_waiting_time": 11850.88,
+    "std_avg_waiting_time": 0.0,
+    "mean_avg_queue_length": 62.67,
+    "std_avg_queue_length": 0.0,
+    "mean_episode_length": 100.0
+  }
+}

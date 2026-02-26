@@ -1,0 +1,26 @@
+# ============================================================
+# Network Generation: 3x3 Grid Example
+# ============================================================
+# Usage: python scripts/generate_network.py --config configs/netgen_grid.yaml
+
+netgen:
+  topology: "grid"
+  output_dir: "nets/generated"
+  name: "grid_3x3"
+  image_dpi: 150
+  image_format: "png"
+
+  grid:
+    x_number: 3
+    y_number: 3
+    x_length: 200.0
+    y_length: 200.0
+    lanes: 1
+    attach_length: 200.0  # fringe streets so all junctions have 4 approaches
+
+  routes:
+    end_time: 3600
+    period: 1.0
+    seed: 42
+    fringe_factor: 5.0
+    validate: true

@@ -1,0 +1,3 @@
+time/time_elapsed,time/fps,time/iterations,time/total_timesteps,train/clip_fraction,train/learning_rate,train/policy_gradient_loss,train/approx_kl,train/n_updates,train/entropy_loss,train/clip_range,train/value_loss,train/explained_variance,train/loss
+66,275,1,18432,,,,,,,,,,
+137,267,2,36864,0.04761284722222222,0.0003,-0.0035920805900888,0.01139304,10,-0.6823896569717262,0.2,0.007074486926002363,-3.892235279083252,0.009423854760825634

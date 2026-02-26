@@ -1,0 +1,49 @@
+# ============================================================
+# Traffic-RL: Small Debug Configuration
+# ============================================================
+# Designed for a quick sanity check (~1-2 minutes).
+# Uses minimal timesteps and a short simulation.
+
+experiment:
+  name: "debug_run"
+  output_dir: "outputs"
+  seed: 0
+  device: "cpu"
+
+sumo:
+  net_file: "nets/2way-single-intersection/single-intersection.net.xml"
+  route_file: "nets/2way-single-intersection/single-intersection-vhvh.rou.xml"
+  use_gui: false
+  num_seconds: 500
+  yellow_time: 2
+  min_green: 5
+  max_green: 50
+
+env:
+  mode: "single"
+  reward_type: "diff-waiting-time"
+  extra_kwargs: {}
+
+ppo:
+  learning_rate: 0.001
+  n_steps: 128
+  batch_size: 64
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  n_epochs: 3
+
+training:
+  total_timesteps: 1000
+  num_envs: 1
+  eval_freq: 500
+  n_eval_episodes: 1
+  save_freq: 500
+
+logging:
+  tensorboard: false
+  csv: true
+  verbose: 1
